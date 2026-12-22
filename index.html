@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#191919">
+  <meta name="theme-color" content="#0A0A0C">
   <title>Jetroh Bible</title>
   <link rel="icon" type="image/svg+xml" href="assets/section6/logo_jetroh.svg">
   <link rel="stylesheet" href="styles.css">
@@ -55,21 +55,42 @@
 
     <section class="dark-shell ai-section" id="ia">
       <div class="line divider-hidden dark-line"></div>
-      <article class="ai-row">
-        <div class="ai-visual level-card">
-          <img src="assets/section3/img1.svg" alt="Jetroh perguntando seu nível de familiaridade com a Bíblia">
-          <p class="level-message" aria-live="polite">Ainda estou conhecendo a Bíblia.</p>
-          <div class="level-control">
-            <input id="bible-level" type="range" min="0" max="100" step="1" value="0" aria-label="Familiaridade com a Bíblia">
-            <div class="level-labels"><span>Iniciante</span><span>Intermediário</span><span>Avançado</span></div>
-          </div>
+      <article class="ai-banner" aria-labelledby="ai-title">
+        <canvas class="ai-wave" aria-hidden="true"></canvas>
+        <div class="ai-intro">
+          <h2 id="ai-title">Inteligência<br>Artificial</h2>
+          <p>Faça perguntas no seu ritmo. O Jetroh adapta as explicações ao que você já conhece da Bíblia.</p>
         </div>
-        <div class="section-copy white"><h2>Inteligência<br>Artificial</h2><p>O Jetroh adapta cada conversa ao seu nível de conhecimento, das primeiras dúvidas aos estudos mais avançados.</p></div>
+        <img class="ai-portrait" src="assets/section3/jetroh-vr.png" width="1314" height="1197" alt="Mascote do Jetroh com visor de realidade virtual" loading="lazy">
       </article>
-      <div class="line dark-line"></div>
-      <article class="ai-row reverse">
-        <div class="ai-visual"><img src="assets/section3/img2.svg" alt="Fluxo de fontes do Jetroh"></div>
-        <div class="section-copy white"><h2>Por trás da<br>resposta</h2><p>Antes de responder, o Jetroh consulta fontes que ajudam a entender o texto sem tirar a Bíblia do centro.</p></div>
+      <article class="source-flow">
+        <div class="source-map" role="group" aria-label="A Bíblia é o ponto de partida. O Jetroh consulta sua biblioteca e reúne as referências na resposta.">
+          <button type="button" class="source-node source-bible" aria-label="Bíblia" aria-expanded="false"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg><span role="tooltip">Bíblia</span></button>
+          <button type="button" class="source-node source-library" aria-label="Sua biblioteca" aria-expanded="false"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span role="tooltip">Sua biblioteca</span></button>
+          <svg class="threads" viewBox="0 0 500 300" preserveAspectRatio="none">
+            <defs><linearGradient id="thread-light"><stop stop-color="#62626b"/><stop offset="1" stop-color="#e5e5e5"/></linearGradient></defs>
+            <g class="threads-base">
+              <path d="M42 150 C115 54 177 54 250 150 C326 84.72 394 84.72 470 150" pathLength="100"/>
+              <path d="M42 150 C115 107 177 107 250 150 C326 120.76 394 120.76 470 150" pathLength="100"/>
+              <path d="M42 150 C115 150 177 150 250 150 C326 150 394 150 470 150" pathLength="100"/>
+              <path d="M42 150 C115 193 177 193 250 150 C326 179.24 394 179.24 470 150" pathLength="100"/>
+              <path d="M42 150 C115 246 177 246 250 150 C326 215.28 394 215.28 470 150" pathLength="100"/>
+            </g>
+            <g class="threads-light">
+              <path d="M42 150 C115 54 177 54 250 150 C326 84.72 394 84.72 470 150" pathLength="100"/>
+              <path d="M42 150 C115 107 177 107 250 150 C326 120.76 394 120.76 470 150" pathLength="100"/>
+              <path d="M42 150 C115 150 177 150 250 150 C326 150 394 150 470 150" pathLength="100"/>
+              <path d="M42 150 C115 193 177 193 250 150 C326 179.24 394 179.24 470 150" pathLength="100"/>
+              <path d="M42 150 C115 246 177 246 250 150 C326 215.28 394 215.28 470 150" pathLength="100"/>
+            </g>
+          </svg>
+          <button type="button" class="source-node source-hub" aria-label="Jetroh" aria-expanded="false"><img src="assets/section6/logo_jetroh.svg" alt=""><span role="tooltip">Jetroh</span></button>
+        </div>
+        <div class="source-copy">
+          <h2>Tudo começa<br>na Bíblia.</h2>
+          <div class="source-ray" aria-hidden="true"></div>
+          <p>Cada resposta parte da passagem que você está lendo e traz referências de livros e comentários da sua biblioteca. Você pode consultar as fontes e comparar as interpretações com o texto bíblico.</p>
+        </div>
       </article>
       <div class="line divider-hidden dark-line"></div>
     </section>
@@ -78,7 +99,12 @@
       <div class="line divider-hidden light-line"></div>
       <article class="editorial-row">
         <div class="editorial-media"><img src="assets/section4/img1.svg" alt="Biblioteca"></div>
-        <div class="section-copy"><h2>Biblioteca</h2><p>Livros, comentários e materiais cristãos reunidos para ajudar você a se aprofundar no que está estudando.</p></div>
+        <div class="section-copy"><h2>Biblioteca</h2><p>Livros, comentários e materiais cristãos reunidos para ajudar você a se aprofundar no que está estudando.</p>
+          <div class="traditions" tabindex="0" role="group" aria-label="Tradições do catálogo">
+            <ul><li>Luterana</li><li>Reformada</li><li>Presbiteriana</li><li>Batista reformada</li><li>Metodista</li><li>Wesleyana</li><li>Anglicana</li><li>Pentecostal histórica</li><li>Católica</li><li>Adventista</li><li>Transversal</li><li>Protestante reformada</li><li>Protestante</li></ul>
+            <ul aria-hidden="true"><li>Luterana</li><li>Reformada</li><li>Presbiteriana</li><li>Batista reformada</li><li>Metodista</li><li>Wesleyana</li><li>Anglicana</li><li>Pentecostal histórica</li><li>Católica</li><li>Adventista</li><li>Transversal</li><li>Protestante reformada</li><li>Protestante</li></ul>
+          </div>
+        </div>
       </article>
       <div class="line light-line"></div>
       <article class="editorial-row reverse">
@@ -112,7 +138,7 @@
       <div class="line divider-hidden light-line"></div>
       <div class="download-wrap">
         <div class="download-visual"><img src="assets/section5/img1.svg" alt="Jetroh no celular"></div>
-        <div class="section-copy download-copy"><h2>Baixe o<br>Jetroh!</h2><p>Tenha a Bíblia, ferramentas de estudo e conteúdos para se aprofundar na Palavra, tudo em um só lugar.</p><a href="download.html" class="download-cta">Acessar</a></div>
+        <div class="section-copy download-copy"><h2>Acessar o<br>Jetroh</h2><p>Tenha a Bíblia, ferramentas de estudo e conteúdos para se aprofundar na Palavra, tudo em um só lugar.</p><a href="download.html" class="download-cta">Acessar</a></div>
       </div>
       <div class="download-video-wrap">
         <video class="download-video" controls preload="metadata" playsinline aria-label="Demonstração das funções do Jetroh">

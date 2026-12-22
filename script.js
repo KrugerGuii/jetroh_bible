@@ -1,28 +1,10 @@
-const level = document.querySelector('#bible-level')
-const levelMessage = document.querySelector('.level-message')
-const messages = [
-  'Ainda estou conhecendo a Bíblia.',
-  'Já conheço a Bíblia e quero me aprofundar mais.',
-  'Quero estudar com profundidade, contexto e textos originais.'
-]
-if (level && levelMessage) {
-  const updateLevelMessage = () => {
-    const value = Number(level.value)
-    const messageIndex = value < 34 ? 0 : value < 67 ? 1 : 2
-    levelMessage.textContent = messages[messageIndex]
-  }
-
-  level.addEventListener('input', updateLevelMessage)
-  updateLevelMessage()
-}
-
 const revealItems = document.querySelectorAll(
-  '.hero-art, .waitlist-v2 .wl-parallax, .feature-row, .ai-row, .editorial-row, .faq-section > h2, .faq-list, .download-wrap, .waitlist-v2 .wl-feedback > h2, .waitlist-v2 .wl-lead, .waitlist-v2 .wl-feedback-card, .waitlist-v2 .wl-identity-card, .waitlist-v2 .wl-signup-cta, .help-form-intro, .help-contact-form'
+  '.waitlist-v2 .wl-parallax, .waitlist-v2 .wl-feedback > h2, .waitlist-v2 .wl-lead, .waitlist-v2 .wl-feedback-card, .waitlist-v2 .wl-identity-card, .waitlist-v2 .wl-signup-cta'
 )
 
 revealItems.forEach((item) => item.classList.add('reveal-on-scroll'))
 
-if ('IntersectionObserver' in window) {
+if (revealItems.length && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return
@@ -403,7 +385,7 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   }
 })()
 
-const introTextGroups = document.querySelectorAll('.hero-copy, .wl-hero-copy, .help-wrap')
+const introTextGroups = document.querySelectorAll('.wl-hero-copy, .help-wrap')
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
     introTextGroups.forEach((group) => group.classList.add('is-visible'))
@@ -461,3 +443,161 @@ requestAnimationFrame(() => {
     })
   })
 })()
+
+// Recolhe a barra durante a descida e restaura ao inverter ou parar.
+;(() => {
+  const bar = document.querySelector('.topbar')
+  if (!bar) return
+  let lastY = Math.max(0, window.scrollY)
+  let idle
+  const show = () => bar.classList.remove('is-retracted')
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY)
+    clearTimeout(idle)
+    if (y < lastY || y < 80 || document.body.classList.contains('menu-open') ||
+        bar.querySelector(':focus-visible')) {
+      show()
+    } else if (y > lastY) {
+      bar.classList.add('is-retracted')
+    }
+    lastY = y
+    idle = setTimeout(show, 350)
+  }, { passive: true })
+  bar.addEventListener('focusin', show)
+  window.addEventListener('scrollend', show)
+})()
+
+// Ondas em retícula. O banner recebe os eventos também sobre texto e retrato.
+;(() => {
+  const banner = document.querySelector('.ai-banner')
+  const canvas = banner?.querySelector('.ai-wave')
+  const ctx = canvas?.getContext('2d')
+  if (!ctx) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const matrix = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
+  const pointer = {x:.5,y:.5,weight:0,active:false}
+  let visible = true, frame = 0, last = 0, t = 0, pulse = null
+  let pixels, step
+  function paint() {
+    const w = canvas.width, h = canvas.height
+    const data = pixels.data
+    const px = pointer.x*w, py = pointer.y*h
+    const radius = Math.min(w*.32,h*.48)
+    const age = pulse ? t-pulse.time : 0
+    if (age>1.5) pulse = null
+    for(let x=0;x<w;x++){
+      const u=x/w
+      const near = Math.exp(-(((x-px)/radius)**2))*pointer.weight
+      const sway = .065*Math.sin(8*u-t*1.2)+.025*Math.sin(17*u+t*1.6)
+      const pull = .115*near*(pointer.y-.5)*2
+      const lower = .84-sway+pull+.034*Math.sin(u*12+t*2)
+      const upper = .12+sway+pull
+      const width = .123+.04*Math.sin(u*10-t*1.4)
+      const light = .45+.38*Math.sin(5*u-t*.8)**2
+      const rx = pulse ? x-pulse.x*w : 0
+      for(let y=0;y<h;y++){
+        const v=y/h
+        const a=Math.max(0,1-Math.abs(v-lower)/width)
+        const b=Math.max(0,1-Math.abs(v-upper)/.19)
+        let value = a*a*light + b*b*.32
+        if(near>.005){
+          const d=Math.sqrt((x-px)**2+(y-py)**2)/radius
+          if(d<1) value+=pointer.weight*(1-d)**2*(.48+.25*Math.cos(d*19-t*4))
+        }
+        if(pulse){
+          const distance=Math.sqrt(rx*rx+(y-pulse.y*h)**2)
+          const ring=Math.max(0,1-Math.abs(distance-age*w*.62)/(radius*.22))
+          value+=ring*ring*(1-age/1.5)*.64
+        }
+        const threshold=(matrix[(y%4)*4+x%4]+.5)/16
+        data[(y*w+x)*4+3]=Math.max(0,Math.min(1,(value-threshold)*3.5))*150
+      }
+    }
+    ctx.putImageData(pixels,0,0)
+  }
+  function resize(){
+    step=Math.max(2.5,canvas.clientWidth/440)
+    canvas.width=Math.max(1,Math.round(canvas.clientWidth/step))
+    canvas.height=Math.max(1,Math.round(canvas.clientHeight/step))
+    pixels=ctx.createImageData(canvas.width,canvas.height)
+    pixels.data.fill(255)
+    paint()
+  }
+  function tick(now){
+    if(now-last>=32){
+      t+=Math.min(now-last,80)/1000
+      last=now
+      pointer.weight+=((pointer.active?1:0)-pointer.weight)*.18
+      paint()
+    }
+    frame=requestAnimationFrame(tick)
+  }
+  function sync(){
+    cancelAnimationFrame(frame)
+    if(reduced.matches){pulse=null;pointer.weight=0;paint()}
+    else if(visible && !document.hidden) frame=requestAnimationFrame(tick)
+  }
+  function point(event){
+    const box=banner.getBoundingClientRect()
+    pointer.x=(event.clientX-box.left)/box.width
+    pointer.y=(event.clientY-box.top)/box.height
+    pointer.active=true
+  }
+  function leave(){pointer.active=false}
+  banner.addEventListener('pointermove',point,{passive:true})
+  banner.addEventListener('pointerdown',event=>{
+    point(event)
+    if(!reduced.matches) pulse={x:pointer.x,y:pointer.y,time:t}
+  },{passive:true})
+  banner.addEventListener('pointerup',event=>{if(event.pointerType!=='mouse') leave()})
+  banner.addEventListener('pointerleave',leave)
+  banner.addEventListener('pointercancel',leave)
+  resize()
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas)
+  else window.addEventListener('resize',resize,{passive:true})
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting
+    sync()
+  }).observe(banner)
+  reduced.addEventListener('change',sync)
+  document.addEventListener('visibilitychange',sync)
+  sync()
+})()
+
+;(() => {
+  const map = document.querySelector('.source-map')
+  if (!map) return
+  const nodes = map.querySelectorAll('.source-node')
+  function show(active) {
+    nodes.forEach(node => node.setAttribute('aria-expanded', String(node === active)))
+  }
+  nodes.forEach(node => {
+    node.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(node) })
+    node.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(null) })
+    node.addEventListener('focus', () => { if (node.matches(':focus-visible')) show(node) })
+    node.addEventListener('blur', () => show(null))
+    node.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return show(node)
+      show(node.getAttribute('aria-expanded') === 'true' ? null : node)
+    })
+  })
+  document.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.source-node')) show(null)
+  })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') show(null) })
+})()
+
+;(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const images = document.querySelectorAll('#recursos .feature-media > img, #biblioteca .editorial-media > img')
+  if (!images.length) return
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .15) continue
+      entry.target.classList.add('illustration-zoom')
+      observer.unobserve(entry.target)
+    }
+  }, {threshold:.15})
+  images.forEach(image => observer.observe(image))
+})()
+
