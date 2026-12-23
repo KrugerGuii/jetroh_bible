@@ -19,6 +19,7 @@
   <nav class="menu-panel" aria-label="Navegação"><a href="index.html#recursos">FERRAMENTAS</a><a href="help.html">AJUDA</a><a href="download.html">ACESSAR</a></nav>
 
   <main>
+    <!-- Hero reservada para reativação
     <section class="wl-hero dark-shell">
       <div class="wl-hero-copy">
         <h1>Em breve.</h1>
@@ -31,41 +32,15 @@
         <img class="wl-triangle wl-triangle-4" src="assets/page_baixar/triangulo.svg" alt="">
       </div>
     </section>
+    -->
 
     <section class="wl-content light-shell">
 
       <div class="wl-separator divider-hidden"></div>
 
-      <div class="wl-feedback">
-        <h2>Sua opinião importa!</h2>
-        <p class="wl-lead">Queremos entender o que mais chamou sua atenção no Jetroh até aqui. Escolha abaixo as ferramentas que você mais gostou de conhecer.</p>
-        <div class="wl-feedback-card">
-          <div class="wl-card-block wl-likes">
-            <h3>O que mais gostou?</h3>
-            <div class="wl-chips">
-              <label><input type="checkbox" name="gostou" value="ia"><span>IA na Bíblia</span></label>
-              <label><input type="checkbox" name="gostou" value="idioma"><span>Idioma Original</span></label>
-              <label><input type="checkbox" name="gostou" value="comunidade"><span>Comunidade</span></label>
-              <label><input type="checkbox" name="gostou" value="devocionais"><span>Devocionais</span></label>
-              <label><input type="checkbox" name="gostou" value="anotacoes"><span>Anotações</span></label>
-              <label><input type="checkbox" name="gostou" value="biblioteca"><span>Biblioteca</span></label>
-              <label><input type="checkbox" name="gostou" value="contexto"><span>Contexto Histórico</span></label>
-              <label><input type="checkbox" name="gostou" value="oracoes"><span>Orações</span></label>
-              <label><input type="checkbox" name="gostou" value="estetica"><span>Estética</span></label>
-            </div>
-          </div>
-          <div class="wl-card-block">
-            <h3>Tem mais alguma ideia?</h3>
-            <div class="wl-add-row"><input type="text" placeholder="Digite aqui..." maxlength="120"><button type="button">+ &nbsp; Adicionar</button></div>
-            <div class="wl-added-tags" aria-live="polite"></div>
-            <small>0 de 5 itens</small>
-          </div>
-        </div>
-      </div>
-
       <form class="wl-signup" action="#" method="post">
+        <h1>Quem é você?</h1>
         <div class="wl-identity-card">
-          <h3>Quem é você?</h3>
           <div class="wl-name-row">
             <input type="text" name="primeiro_nome" placeholder="Nome" autocomplete="given-name" required>
             <input type="text" name="segundo_nome" placeholder="Sobrenome" autocomplete="family-name" required>
@@ -73,7 +48,30 @@
           <input class="wl-email" type="email" name="email" placeholder="Seu email..." autocomplete="email" required>
         </div>
 
-        
+        <div class="wl-feedback">
+          <div class="wl-feedback-card">
+            <div class="wl-card-block wl-likes">
+              <h3>Selecione o que mais gostou</h3>
+              <div class="wl-chips">
+                <label><input type="checkbox" name="gostou" value="ia"><span>IA na Bíblia</span></label>
+                <label><input type="checkbox" name="gostou" value="idioma"><span>Idioma Original</span></label>
+                <label><input type="checkbox" name="gostou" value="comunidade"><span>Comunidade</span></label>
+                <label><input type="checkbox" name="gostou" value="devocionais"><span>Devocionais</span></label>
+                <label><input type="checkbox" name="gostou" value="anotacoes"><span>Anotações</span></label>
+                <label><input type="checkbox" name="gostou" value="biblioteca"><span>Biblioteca</span></label>
+                <label><input type="checkbox" name="gostou" value="contexto"><span>Contexto Histórico</span></label>
+                <label><input type="checkbox" name="gostou" value="oracoes"><span>Orações</span></label>
+                <label><input type="checkbox" name="gostou" value="estetica"><span>Estética</span></label>
+              </div>
+            </div>
+            <div class="wl-card-block">
+              <h3>Quer adicionar mais alguma coisa?</h3>
+              <div class="wl-add-row"><input type="text" aria-label="Outro item" placeholder="Digite aqui..." maxlength="120"><button type="button">+ &nbsp; Adicionar</button></div>
+              <div class="wl-added-tags" aria-live="polite"></div>
+              <small>0 de 5 itens</small>
+            </div>
+          </div>
+        </div>
 
         <div class="wl-signup-cta">
           <h2>Entre na lista de espera!</h2>

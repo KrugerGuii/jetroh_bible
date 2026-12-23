@@ -135,13 +135,13 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     if (!input || !addButton || !tags || !counter) return
 
     const updateCounter = () => {
-      counter.textContent = `${document.querySelectorAll('.waitlist-v2 .wl-likes .wl-custom-chip').length} de 5 itens`
+      counter.textContent = `${tags.childElementCount} de 5 itens`
     }
 
     const addItem = () => {
       const value = input.value.trim()
-      if (!value || document.querySelectorAll('.waitlist-v2 .wl-likes .wl-custom-chip').length >= 5) return
-      const duplicate = [...document.querySelectorAll('.waitlist-v2 .wl-likes .wl-custom-chip')].some(tag => tag.dataset.value.toLowerCase() === value.toLowerCase())
+      if (!value || tags.childElementCount >= 5) return
+      const duplicate = [...tags.children].some(tag => tag.dataset.value.toLowerCase() === value.toLowerCase())
       if (duplicate) return
 
       const tag = document.createElement('span')
@@ -160,34 +160,7 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
 
       tag.appendChild(remove)
 
-      const likesArena = document.querySelector('.waitlist-v2 .wl-likes .wl-chips')
-      if (likesArena) {
-        const custom = document.createElement('label')
-        custom.className = 'wl-custom-chip'
-        custom.dataset.value = value
-        const checkbox = document.createElement('input')
-        checkbox.type = 'checkbox'
-        checkbox.name = 'gostou_personalizado'
-        checkbox.value = value
-        checkbox.checked = true
-        const text = document.createElement('span')
-        text.textContent = value
-        const removeTop = document.createElement('button')
-        removeTop.type = 'button'
-        removeTop.className = 'wl-chip-remove'
-        removeTop.setAttribute('aria-label', `Remover ${value}`)
-        removeTop.textContent = '×'
-        removeTop.addEventListener('pointerdown', e => e.stopPropagation())
-        removeTop.addEventListener('click', e => {
-          e.preventDefault(); e.stopPropagation(); custom.remove(); updateCounter();
-          window.dispatchEvent(new CustomEvent('wl:chips-changed'))
-        })
-        custom.append(checkbox, text, removeTop)
-        likesArena.appendChild(custom)
-        window.dispatchEvent(new CustomEvent('wl:chips-changed'))
-      } else {
-        tags.appendChild(tag)
-      }
+      tags.appendChild(tag)
       input.value = ''
       input.focus()
       updateCounter()
