@@ -180,43 +180,29 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
 ;(() => {
   const arena = document.querySelector('.waitlist-v2 .wl-likes .wl-chips')
   if (!arena) return
-  let labels = [...arena.querySelectorAll('label')]
+  const labels = [...arena.querySelectorAll('label')]
   if (!labels.length) return
 
   let bodies = []
   let active = null
   let lastTime = performance.now()
-  let initialized = false
   const damping = .965
   const bounce = .62
 
   const sizeArena = () => ({ w: arena.clientWidth, h: arena.clientHeight })
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
 
+  // O grid só fornece a posição inicial. A física controla o deslocamento livre.
   const placeBodies = () => {
-    const { w, h } = sizeArena()
-    bodies = labels.map((el, i) => {
-      const width = el.offsetWidth
-      const height = el.offsetHeight
-      const cols = w < 300 ? 2 : (w < 430 ? 3 : 4)
-      const col = i % cols
-      const row = Math.floor(i / cols)
-      const cellW = w / cols
-      const rows = Math.ceil(labels.length / cols)
-      const cellH = Math.max(42, h / rows)
-      const jitterX = ((i * 37) % 17) - 8
-      const jitterY = ((i * 23) % 13) - 6
-      return {
-        el, input:el.querySelector('input'),
-        x:clamp(col * cellW + (cellW - width) / 2 + jitterX, 0, Math.max(0,w-width)),
-        y:clamp(row * cellH + (cellH - height) / 2 + jitterY, 0, Math.max(0,h-height)),
-        w:width,h:height,vx:((i%3)-1)*7,vy:-4-(i%4)*2
-      }
-    })
-    initialized = true
+    bodies = labels.map(el => ({
+      el, input:el.querySelector('input'), x:el.offsetLeft, y:el.offsetTop,
+      baseX:el.offsetLeft, baseY:el.offsetTop, w:el.offsetWidth, h:el.offsetHeight,
+      vx:0, vy:0
+    }))
   }
-
-  const render = () => bodies.forEach(b => { b.el.style.transform = `translate3d(${b.x}px,${b.y}px,0)` })
+  const render = () => bodies.forEach(b => {
+    b.el.style.transform = `translate3d(${b.x-b.baseX}px,${b.y-b.baseY}px,0)`
+  })
 
   const resolveCollision = (a,b) => {
     const ax=a.x+a.w/2, ay=a.y+a.h/2, bx=b.x+b.w/2, by=b.y+b.h/2
@@ -241,9 +227,21 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   }
 
   const tick = now => {
-    if (!initialized) placeBodies()
     const dt=Math.min((now-lastTime)/1000,.025); lastTime=now
     const {w,h}=sizeArena()
+    if (w !== previous.w || h !== previous.h) {
+      for (const b of bodies) {
+        const dx = (b.x-b.baseX)*w/(previous.w || w)
+        const dy = (b.y-b.baseY)*h/(previous.h || h)
+        b.baseX=b.el.offsetLeft
+        b.baseY=b.el.offsetTop
+        b.w=b.el.offsetWidth
+        b.h=b.el.offsetHeight
+        b.x=b.baseX+dx
+        b.y=b.baseY+dy
+      }
+      previous={w,h}
+    }
     bodies.forEach(b => {
       if (active?.body===b) return
       b.vx *= damping; b.vy *= damping
@@ -261,7 +259,7 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   }
 
   const bindLabel = el => {
-    el.addEventListener('click', e => e.preventDefault())
+    el.addEventListener('click', e => { if (e.detail) e.preventDefault() })
     el.addEventListener('pointerdown', e => {
       const body=bodies.find(b=>b.el===el); if(!body) return
       e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('is-dragging')
@@ -279,83 +277,17 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     })
     const release = e => {
       if(!active || active.id!==e.pointerId || active.body.el!==el) return
-      if(!active.moved && active.body.input){active.body.input.checked=!active.body.input.checked;active.body.input.dispatchEvent(new Event('change',{bubbles:true}))}
+      if(e.type==='pointerup' && !active.moved && active.body.input){active.body.input.checked=!active.body.input.checked;active.body.input.dispatchEvent(new Event('change',{bubbles:true}))}
       active.body.vx=clamp(active.body.vx,-900,900);active.body.vy=clamp(active.body.vy,-900,900)
       el.classList.remove('is-dragging');active=null
     }
     el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release)
   }
 
-  labels.forEach(el => { el.dataset.physicsBound = '1'; bindLabel(el) })
-  window.addEventListener('wl:chips-changed', () => {
-    const previous = new Map(bodies.map(b => [b.el, b]))
-    labels = [...arena.querySelectorAll('label')]
-    labels.forEach(el => { if (!el.dataset.physicsBound) { el.dataset.physicsBound = '1'; bindLabel(el) } })
-    const {w,h}=sizeArena()
-    bodies = labels.map((el,i) => {
-      const old = previous.get(el)
-      if (old) return old
-      const width=el.offsetWidth,height=el.offsetHeight
-      return {el,input:el.querySelector('input'),x:clamp(w/2-width/2+(i%3-1)*28,0,Math.max(0,w-width)),y:clamp(h/2-height/2+(i%2?18:-18),0,Math.max(0,h-height)),w:width,h:height,vx:(i%2?55:-55),vy:(i%3-1)*28}
-    })
-  })
-
-  window.addEventListener('resize',()=>{const old=bodies.map(b=>({x:b.x,y:b.y}));placeBodies(); if(old.length===bodies.length){const {w,h}=sizeArena();bodies.forEach((b,i)=>{b.x=clamp(old[i].x,0,Math.max(0,w-b.w));b.y=clamp(old[i].y,0,Math.max(0,h-b.h))})}})
-  placeBodies();render();requestAnimationFrame(tick)
-
-  // Entrada das tags: começam comprimidas e se espalham ao chegar na seção.
-  let exploded = false
-  const feedback = document.querySelector('.waitlist-v2 .wl-feedback')
-  const compressTags = () => {
-    if (exploded || !bodies.length) return
-    const {w,h}=sizeArena()
-    bodies.forEach((b,i)=>{
-      b.x=clamp(w/2-b.w/2+((i%3)-1)*5,0,Math.max(0,w-b.w))
-      b.y=clamp(h/2-b.h/2+((i%3)-1)*4,0,Math.max(0,h-b.h))
-      b.vx=0;b.vy=0
-    })
-    render()
-  }
-  compressTags()
-  if (feedback && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries=>{
-      if (exploded || !entries.some(entry=>entry.isIntersecting)) return
-      exploded=true
-      const {w,h}=sizeArena()
-      const cx=w/2,cy=h/2
-      const mobile = w < 430
-      bodies.forEach((b,i)=>{
-        if (mobile) {
-          const cols = w < 300 ? 2 : 3
-          const rows = Math.ceil(bodies.length / cols)
-          const col = i % cols
-          const row = Math.floor(i / cols)
-          const cellW = w / cols
-          const cellH = h / rows
-          const tx = clamp(col * cellW + (cellW - b.w) / 2, 0, Math.max(0, w - b.w))
-          const ty = clamp(row * cellH + (cellH - b.h) / 2, 0, Math.max(0, h - b.h))
-          b.x = tx
-          b.y = ty
-          const dx = (tx + b.w / 2) - cx
-          const dy = (ty + b.h / 2) - cy
-          const len = Math.hypot(dx, dy) || 1
-          b.vx = dx / len * (65 + (i % 3) * 12)
-          b.vy = dy / len * (45 + (i % 2) * 10)
-        } else {
-          const angle=(Math.PI*2*i)/Math.max(1,bodies.length)+(i%2?.16:-.16)
-          const speed=190+(i%4)*28
-          b.x=clamp(cx-b.w/2+Math.cos(angle)*8,0,Math.max(0,w-b.w))
-          b.y=clamp(cy-b.h/2+Math.sin(angle)*8,0,Math.max(0,h-b.h))
-          b.vx=Math.cos(angle)*speed
-          b.vy=Math.sin(angle)*speed
-        }
-      })
-      observer.disconnect()
-    },{threshold:.28})
-    observer.observe(feedback)
-  } else {
-    exploded=true
-  }
+  labels.forEach(bindLabel)
+  placeBodies()
+  let previous = sizeArena()
+  requestAnimationFrame(tick)
 })()
 
 const introTextGroups = document.querySelectorAll('.wl-hero-copy, .help-wrap')
