@@ -1792,9 +1792,6 @@
   width:min(600px,100%);
   margin:0 auto;
   margin-top: 42px;
-  border:1px solid #777772;
-  border-radius:20px;
-  padding:24px 28px 26px;
 }
 .waitlist-v2 .wl-identity-card h3{
   margin:0 0 22px;
@@ -1854,7 +1851,6 @@
 }
 @media(max-width:700px){
   .waitlist-v2 .wl-signup{width:86vw}
-  .waitlist-v2 .wl-identity-card{padding:20px 16px;border-radius:16px}
   .waitlist-v2 .wl-name-row{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
   .waitlist-v2 .wl-identity-card input{height:40px;font-size:11px}
   .waitlist-v2 .wl-identity-card input::placeholder{font-size:11px}
