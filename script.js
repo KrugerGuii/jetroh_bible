@@ -177,12 +177,9 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   })
 })();
 
-;(() => {
-  const arena = document.querySelector('.waitlist-v2 .wl-likes .wl-chips')
-  if (!arena) return
-  const labels = [...arena.querySelectorAll('label')]
-  if (!labels.length) return
-
+;document.querySelectorAll('.waitlist-v2 .wl-likes .wl-chips, .waitlist-v2 .wl-added-tags').forEach(arena => {
+  const custom = arena.classList.contains('wl-added-tags')
+  const bound = new WeakSet()
   let bodies = []
   let active = null
   let lastTime = performance.now()
@@ -194,11 +191,22 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
 
   // O grid só fornece a posição inicial. A física controla o deslocamento livre.
   const placeBodies = () => {
-    bodies = labels.map(el => ({
-      el, input:el.querySelector('input'), x:el.offsetLeft, y:el.offsetTop,
-      baseX:el.offsetLeft, baseY:el.offsetTop, w:el.offsetWidth, h:el.offsetHeight,
-      vx:0, vy:0
-    }))
+    const old = new Map(bodies.map(b => [b.el,b]))
+    bodies = [...arena.children].map(el => {
+      if (!bound.has(el)) {
+        bindLabel(el)
+        bound.add(el)
+      }
+      const baseX=el.offsetLeft, baseY=el.offsetTop
+      const b=old.get(el)
+      if (b) return {...b,baseX,baseY,w:el.offsetWidth,h:el.offsetHeight}
+      return {
+        el, input:el.querySelector('input'), baseX, baseY,
+        x:baseX, y:custom ? Math.max(0,baseY-20) : baseY,
+        w:el.offsetWidth, h:el.offsetHeight, vx:0,
+        vy:custom && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 0
+      }
+    })
   }
   const render = () => bodies.forEach(b => {
     b.el.style.transform = `translate3d(${b.x-b.baseX}px,${b.y-b.baseY}px,0)`
@@ -227,6 +235,7 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   }
 
   const tick = now => {
+    if (!bodies.length) return
     const dt=Math.min((now-lastTime)/1000,.025); lastTime=now
     const {w,h}=sizeArena()
     if (w !== previous.w || h !== previous.h) {
@@ -259,8 +268,9 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
   }
 
   const bindLabel = el => {
-    el.addEventListener('click', e => { if (e.detail) e.preventDefault() })
+    if (!custom) el.addEventListener('click', e => { if (e.detail) e.preventDefault() })
     el.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || !e.isPrimary || e.button!==0) return
       const body=bodies.find(b=>b.el===el); if(!body) return
       e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('is-dragging')
       active={body,id:e.pointerId,startX:e.clientX,startY:e.clientY,offX:e.clientX-body.x,offY:e.clientY-body.y,lastX:e.clientX,lastY:e.clientY,lastT:performance.now(),moved:false}
@@ -284,11 +294,18 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release)
   }
 
-  labels.forEach(bindLabel)
-  placeBodies()
   let previous = sizeArena()
-  requestAnimationFrame(tick)
-})()
+  function refresh() {
+    const wasEmpty = !bodies.length
+    active = null
+    placeBodies()
+    previous = sizeArena()
+    render()
+    if (wasEmpty && bodies.length) requestAnimationFrame(tick)
+  }
+  refresh()
+  if (custom) new MutationObserver(refresh).observe(arena,{childList:true})
+})
 
 const introTextGroups = document.querySelectorAll('.wl-hero-copy, .help-wrap')
 requestAnimationFrame(() => {
@@ -506,3 +523,28 @@ requestAnimationFrame(() => {
   images.forEach(image => observer.observe(image))
 })()
 
+
+// Zoom proporcional à rolagem, ancorado na base da raiz.
+;(() => {
+  const bible = document.querySelector('#inicio .bible-center')
+  if (!bible) return
+  const hero = bible.closest('#inicio')
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+  let pending = false
+  function updateZoom() {
+    pending = false
+    if (!motion.matches) return bible.style.removeProperty('--scroll-zoom')
+    const {top,height} = hero.getBoundingClientRect()
+    const progress = Math.max(0, Math.min(1, -top / height))
+    bible.style.setProperty('--scroll-zoom', 1 + progress * .085)
+  }
+  function scheduleZoom() {
+    if (pending || !motion.matches || scrollY > hero.offsetHeight + innerHeight) return
+    pending = true
+    requestAnimationFrame(updateZoom)
+  }
+  window.addEventListener('scroll', scheduleZoom, {passive:true})
+  window.addEventListener('resize', scheduleZoom)
+  motion.addEventListener('change', updateZoom)
+  updateZoom()
+})()

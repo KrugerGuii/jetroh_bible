@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0A0C">
   <title>Jetroh Bible</title>
   <link rel="icon" type="image/svg+xml" href="assets/section6/logo_jetroh.svg">
-  <link rel="stylesheet" href="styles.css?v=9ea7934-7">
+  <link rel="stylesheet" href="styles.css?v=form-width-1">
 </head>
 <body class="waitlist-page waitlist-v2">
   <header class="topbar">
@@ -42,17 +42,16 @@
         <h1>Quem é você?</h1>
         <div class="wl-identity-card">
           <div class="wl-name-row">
-            <input type="text" name="primeiro_nome" placeholder="Nome" autocomplete="given-name" required>
-            <input type="text" name="segundo_nome" placeholder="Sobrenome" autocomplete="family-name" required>
+            <input type="text" name="nome_completo" aria-label="Nome completo" placeholder="Nome completo" autocomplete="name" required>
+            <input class="wl-email" type="email" name="email" aria-label="E-mail" placeholder="E-mail" autocomplete="email" required>
           </div>
-          <input class="wl-email" type="email" name="email" placeholder="Seu email..." autocomplete="email" required>
         </div>
 
         <div class="wl-feedback">
           <div class="wl-feedback-card">
             <div class="wl-card-block wl-likes">
               <h3>Selecione o que mais gostou</h3>
-              <p style="margin:0;color:var(--body-light);font-size:14px">Clique para selecionar uma ou mais opções. Arraste para movimentá-las.</p>
+              <p class="selection-hint">Clique para selecionar uma ou mais opções. Arraste para movimentá-las.</p>
               <div class="wl-chips">
                 <label><input type="checkbox" name="gostou" value="ia"><span>IA na Bíblia</span></label>
                 <label><input type="checkbox" name="gostou" value="idioma"><span>Idioma Original</span></label>
@@ -94,6 +93,6 @@
     <div class="footer-social" aria-label="Redes sociais"><a href="https://www.instagram.com/jetroh.bible/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/section6/insta.svg" alt=""></a><a href="https://discord.gg/aUsStU58s" aria-label="Discord"><img src="assets/section6/discord.svg" alt=""></a><a href="mailto:jetroh.bible@gmail.com" aria-label="E-mail"><img src="assets/section6/email.svg" alt=""></a></div>
     <div class="footer-bottom-mark"><button class="to-top" type="button" aria-label="Voltar ao topo"><img src="assets/section6/logo_jetroh.svg" alt=""></button></div>
   </footer>
-  <script src="script.js?v=9ea7934-7"></script>
+  <script src="script.js?v=form-8"></script>
 </body>
 </html>

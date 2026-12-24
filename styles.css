@@ -1671,12 +1671,6 @@
   font-size:13px;
   line-height:16px;
 }
-.waitlist-v2 .wl-add-row input,
-.waitlist-v2 .wl-add-row input::placeholder,
-.waitlist-v2 .wl-signup-fields input,
-.waitlist-v2 .wl-signup-fields input::placeholder{
-  font-size:12px!important;
-}
 @media(max-width:700px){
   .waitlist-v2 .wl-added-tags{
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1818,7 +1812,7 @@
   font-size:12px;
   outline:none;
 }
-.waitlist-v2 .wl-identity-card input::placeholder{font-size:12px;color:#666661}
+.waitlist-v2 .wl-identity-card input::placeholder{color:#666661}
 .waitlist-v2 .wl-signup>.wl-separator{
   width:100%;
   margin:56px auto 0;
@@ -1853,7 +1847,6 @@
   .waitlist-v2 .wl-signup{width:86vw}
   .waitlist-v2 .wl-name-row{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
   .waitlist-v2 .wl-identity-card input{height:40px;font-size:11px}
-  .waitlist-v2 .wl-identity-card input::placeholder{font-size:11px}
   .waitlist-v2 .wl-signup>.wl-separator{margin-top:42px}
   .waitlist-v2 .wl-signup-cta{margin:46px auto 50px}
   .waitlist-v2 .wl-signup-cta h2{font-size:30px}
@@ -1870,7 +1863,7 @@
   .waitlist-v2 .wl-add-row button span{display:none}
 }
 .waitlist-v2 .wl-likes{padding-bottom:18px;position:relative}
-.waitlist-v2 .wl-likes::before{
+.waitlist-v2 .wl-likes::before, .waitlist-v2 .wl-added-tags:not(:empty)::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(#10101416 1px,transparent 1px),linear-gradient(90deg,#10101416 1px,transparent 1px);
   background-size:26px 26px;
@@ -2499,8 +2492,14 @@ main > :is(#ia,#biblioteca,#faq,#download) > .divider-hidden{display:none}
 #download .download-video-wrap{margin-block:0}
 @media(max-width:700px){
   body:has(> .topbar) main{--section-space:clamp(67px,19.2vw,91px);--row-space:62px}
-  #download .download-wrap{padding-bottom:calc(76px + var(--row-space))}
-  #download .download-cta{bottom:var(--row-space)}
+  #download .download-wrap{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  #download .download-copy{display:contents}
+  #download .download-copy h2{order:0;margin:0;text-align:center}
+  #download .download-copy br{display:none}
+  #download .download-copy p{order:1;margin:auto;text-align:center}
+  #download .download-visual{order:2;width:100%;max-width:none}
+  #download .download-visual img{width:100%;max-width:none;height:auto}
+  #download .download-cta{order:3;position:static;transform:none;width:100%;max-width:none;margin:0;padding:16px;font-size:16px}
 }
 
 .source-node{appearance:none;padding:0;color:inherit;cursor:pointer}
@@ -2531,17 +2530,19 @@ main > :is(#ia,#biblioteca,#faq,#download) > .divider-hidden{display:none}
   #recursos .feature-media,#biblioteca .editorial-media{width:90%;max-width:360px}
 }
 
-/* Tipografia compartilhada pelas seções de conteúdo. */
+/* Escala compartilhada pelas descrições e pelos controles de texto. */
+:root{--title-size:48px;--description-size:18px;--control-size:16px}
+@media(max-width:700px){:root{--title-size:32px}}
 #inicio .hero-title, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-content) h2,body:has(> .topbar) main h1,body.waitlist-v2 .wl-hero h1{
-  font:400 clamp(42px,3.9vw,56px)/1.03 Arial,sans-serif;letter-spacing:-.04em;
+  font:400 var(--title-size)/1.03 Arial,sans-serif;letter-spacing:-.04em;
 }
 #inicio .hero-text, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-hero-copy,.help-form-intro,.wl-signup-cta) p,body.waitlist-v2 .wl-content .wl-lead{
-  font:400 clamp(18px,1.4vw,20px)/1.52 Inter,Arial,sans-serif;letter-spacing:normal;
+  font:400 var(--description-size)/1.52 Inter,Arial,sans-serif;letter-spacing:normal;
 }
 #ia :is(.ai-intro,.source-copy) p{color:var(--body-dark)}
 @media(max-width:700px){
-  #inicio .hero-title, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-content) h2,body:has(> .topbar) main h1,body.waitlist-v2 .wl-hero h1{font-size:clamp(32px,8vw,40px);line-height:1.02}
-  #inicio .hero-text, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-hero-copy,.help-form-intro,.wl-signup-cta) p,body.waitlist-v2 .wl-content .wl-lead{font-size:16px;line-height:1.5}
+  #inicio .hero-title, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-content) h2,body:has(> .topbar) main h1,body.waitlist-v2 .wl-hero h1{font-size:var(--title-size);line-height:1.02}
+  #inicio .hero-text, body:has(> .topbar) :is(.feature-copy,.section-copy,.ai-intro,.source-copy,.wl-hero-copy,.help-form-intro,.wl-signup-cta) p,body.waitlist-v2 .wl-content .wl-lead{line-height:1.5}
 }
 
 /* Exibe a arte na escala final desde a primeira pintura. */
@@ -2609,7 +2610,7 @@ body.waitlist-v2 .footer{padding-top:205px}
 }
 .terms-page .terms-content section:last-child{border:0;padding-bottom:0}
 .terms-page .terms-content h2{grid-column:1;grid-row:1;margin:0;font-size:clamp(24px,2.2vw,32px);line-height:1.15}
-.terms-page .terms-content p{grid-column:2;margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;overflow-wrap:anywhere}
+.terms-page .terms-content p{grid-column:2;margin:0;font-size:var(--description-size);line-height:1.55;overflow-wrap:anywhere}
 @media(max-width:700px){
   body.waitlist-v2 .wl-hero,body.terms-page .terms-main{padding-top:86px!important}
   body.waitlist-v2 .wl-parallax{aspect-ratio:1.26!important}
@@ -2617,7 +2618,7 @@ body.waitlist-v2 .footer{padding-top:205px}
   .terms-page .terms-heading p{font-size:14px}
   .terms-page .terms-content section{display:block}
   .terms-page .terms-content h2{font-size:23px;margin-bottom:var(--title-gap)}
-  .terms-page .terms-content p{font-size:16px}
+
   .terms-page .terms-content p+p{margin-top:14px}
 }
 
@@ -2630,7 +2631,7 @@ body.waitlist-v2 .footer{padding-top:205px}
 }
 .traditions ul{
   display:flex;flex:none;list-style:none;padding:0;margin:0;white-space:nowrap;
-  animation:traditions-loop 46s linear infinite;
+  animation:traditions-loop 19s linear infinite;
 }
 .traditions li::after{content:"•";color:#828287;margin:0 18px}
 .traditions:is(:hover,:focus-within) ul{animation-play-state:paused}
@@ -2647,6 +2648,7 @@ body.waitlist-v2 .footer{padding-top:205px}
 /* Central de Ajuda */
 body.help-v2 #faq { padding-top:calc(var(--section-space) + 72px) }
 body.help-v2 .help-content { padding:var(--section-space) 0; background:#fff }
+body.waitlist-v2 .wl-signup,
 body.help-v2 .help-form-section { width:min(760px,var(--section-width)); padding:0 }
 body.help-v2 .help-form-intro h1 { font-weight:400; letter-spacing:-.04em; margin:0 0 var(--title-gap) }
 body.help-v2 .help-form-intro p { color:var(--body-light); max-width:540px }
@@ -2667,10 +2669,69 @@ body.help-v2 .help-contact-form .help-email { margin:0 }
 @media (prefers-reduced-motion: no-preference) {
   #inicio .bible-center {
     transform-origin: center bottom;
+    transform:translateX(-50%) scale(var(--scroll-zoom,1));
     animation: bible-enter 900ms cubic-bezier(.22,1,.36,1);
   }
 }
 @keyframes bible-enter {
   from { scale: .965; }
   to { scale: 1; }
+}
+
+.waitlist-v2 .wl-identity-card .wl-name-row{
+  grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0;
+}
+.waitlist-v2 .wl-name-row input{min-width:0;padding-inline:clamp(9px,3vw,16px)}
+.waitlist-v2 .wl-added-tags:not(:empty){
+  position:relative;min-height:175px;align-content:center;align-items:center;
+  justify-content:center;gap:18px;padding:32px 0;touch-action:pan-y pinch-zoom;
+}
+.waitlist-v2 .wl-added-tags .wl-added-tag{
+  cursor:grab;touch-action:none;user-select:none;min-height:44px!important;
+}
+.waitlist-v2 .wl-added-tags .wl-added-tag.is-dragging{cursor:grabbing;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  .waitlist-v2 .wl-added-tag{animation:wlTagIdle 4s ease-in-out infinite alternate}
+}
+
+/* Títulos de página e de seção */
+body:has(> .topbar) .faq-section > h2{font-size:var(--title-size)}
+
+/* Texto de leitura e subtítulos */
+body:has(> .topbar) :is(.brand-mini,.footer-brand,.footer > p,.faq-answer p,
+  .faq-question,.faq-question span,.wl-card-block h3,.terms-content h2,
+  .selection-hint,.desktop-nav a:not(.desktop-access)){
+  font-size:var(--description-size);
+}
+body:has(> .topbar) :is(.terms-content h2,.wl-card-block h3,.footer-brand){
+  font-weight:600;line-height:1.35;
+}
+body:has(> .topbar) :is(.footer > p,.faq-answer p,.selection-hint){line-height:1.5}
+.selection-hint{margin:0;color:var(--body-light)}
+.waitlist-v2 .wl-card-block h3{margin-bottom:8px}
+
+/* Controles, rótulos e informações complementares */
+body:has(> .topbar) :is(.desktop-access,.menu-panel a,.footer-links a,.terms-heading span,
+  .terms-heading p,.traditions,.download-video,.wl-card-block small,.field-error-label,
+  .source-node span[role=tooltip],.wl-add-row button,.wl-add-row button span,
+  .wl-signup-cta button,.help-contact-form button,.wl-likes .wl-chips label span,
+  .wl-added-tags .wl-added-tag),
+#download a.download-cta,
+body:has(> .topbar) form :is(input[type="text"],input[type="email"],textarea){
+  font-size:var(--control-size);
+}
+body:has(> .topbar) form :is(input[placeholder],textarea[placeholder])::placeholder{font:inherit}
+body:has(> .topbar) :is(.desktop-access,.wl-add-row button,.wl-signup-cta button,.help-contact-form button),
+#download a.download-cta{font-weight:500;line-height:1.2}
+body.waitlist-v2 .wl-signup-cta button{width:auto;min-width:168px;height:auto;padding:12px 24px}
+body.waitlist-v2 .wl-identity-card input,body.waitlist-v2 .wl-add-row :is(input,button){height:46px}
+body.waitlist-v2 .wl-card-block small{font-weight:400}
+@media(max-width:700px){
+  body.waitlist-v2 .wl-add-row button{height:44px}
+  body.waitlist-v2 .wl-add-row input{height:44px}
+  body:has(> .topbar) .footer-links a{padding-inline:5px}
+}
+@media(max-width:360px){
+  .waitlist-v2 .wl-identity-card .wl-name-row{grid-template-columns:1.25fr 1fr}
+  .waitlist-v2 .wl-name-row input{padding-inline:6px}
 }
