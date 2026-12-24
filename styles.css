@@ -1881,7 +1881,7 @@
 .waitlist-v2 .wl-likes .wl-chips label.is-dragging{cursor:grabbing;z-index:2}
 .waitlist-v2 .wl-likes .wl-chips span{
   width:100%; height:auto; min-height:44px; padding:10px 18px;
-  font-size:16px; line-height:1.3; white-space:normal; overflow-wrap:anywhere;
+  font-size:16px; line-height:1.3; white-space:nowrap;
   transition-property:background-color,color,border-color,box-shadow;
   background:var(--light); border-color:#a4a4a2; color:var(--ink);
 }
@@ -1890,8 +1890,7 @@
 }
 .waitlist-v2 .wl-likes .wl-chips input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:700px){
-  .waitlist-v2 .wl-likes .wl-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:12px 0}
-  .waitlist-v2 .wl-likes .wl-chips label:last-child:nth-child(odd){grid-column:1/-1}
+  .waitlist-v2 .wl-likes .wl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:12px 0}
   .waitlist-v2 .wl-likes .wl-chips span{font-size:14px;padding:10px 12px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -2711,7 +2710,7 @@ body:has(> .topbar) :is(.footer > p,.faq-answer p,.selection-hint){line-height:1
 .waitlist-v2 .wl-card-block h3{margin-bottom:8px}
 
 /* Controles, rótulos e informações complementares */
-body:has(> .topbar) :is(.desktop-access,.menu-panel a,.footer-links a,.terms-heading span,
+body:has(> .topbar) :is(.desktop-access,.footer-links a,.terms-heading span,
   .terms-heading p,.traditions,.download-video,.wl-card-block small,.field-error-label,
   .source-node span[role=tooltip],.wl-add-row button,.wl-add-row button span,
   .wl-signup-cta button,.help-contact-form button,.wl-likes .wl-chips label span,
@@ -2730,8 +2729,5 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   body.waitlist-v2 .wl-add-row button{height:44px}
   body.waitlist-v2 .wl-add-row input{height:44px}
   body:has(> .topbar) .footer-links a{padding-inline:5px}
-}
-@media(max-width:360px){
-  .waitlist-v2 .wl-identity-card .wl-name-row{grid-template-columns:1.25fr 1fr}
-  .waitlist-v2 .wl-name-row input{padding-inline:6px}
+  .waitlist-v2 .wl-identity-card .wl-name-row{grid-template-columns:1fr;gap:12px}
 }
