@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#0A0A0C">
   <title>Jetroh Bible</title>
   <link rel="icon" type="image/svg+xml" href="assets/section6/logo_jetroh.svg">
+  <link rel="preload" as="image" href="assets/section1/bible_mobile.webp" media="(max-width:700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/section1/bible_center.webp" media="(width > 700px)" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=brand-size-3">
   
 </head>
@@ -28,27 +30,30 @@
         <p class="hero-text">Tem muito mais para mostrar.<br>Jetroh te ajuda a enxergar<br>além do texto...</p>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <img class="bible-center" src="assets/section1/bible_center.svg" alt="">
+        <picture>
+          <source media="(max-width:700px)" srcset="assets/section1/bible_mobile.webp">
+          <img class="bible-center" src="assets/section1/bible_center.webp" fetchpriority="high" alt="">
+        </picture>
         <img class="hero-card hero-card-1" src="assets/section1/card1.svg" alt="">
         <img class="hero-card hero-card-2" src="assets/section1/card2.svg" alt="">
-        <img class="bubble bubble-1" src="assets/section1/balao1.svg" alt="">
-        <img class="bubble bubble-2" src="assets/section1/balao2.svg" alt="">
+        <img class="bubble bubble-1" src="assets/section1/balao1.webp" alt="">
+        <img class="bubble bubble-2" src="assets/section1/balao2.webp" alt="">
       </div>
     </section>
 
     <section class="light-shell feature-stack" id="recursos">
       <article class="feature-row">
-        <div class="feature-media"><img src="assets/section2/img1.svg" alt="Ilustração de estudo bíblico"></div>
+        <div class="feature-media"><img loading="lazy" src="assets/section2/img1.svg" alt="Ilustração de estudo bíblico"></div>
         <div class="feature-copy"><h2>Leitura</h2><p>Leia em ordem cronológica, explore os textos originais, encontre referências cruzadas e conheça o contexto histórico, mapas, e muito mais!</p></div>
       </article>
       <div class="line light-line"></div>
       <article class="feature-row reverse">
-        <div class="feature-media"><img src="assets/section2/img2.svg" alt="Ilustração de vida cristã"></div>
+        <div class="feature-media"><img loading="lazy" src="assets/section2/img2.svg" alt="Ilustração de vida cristã"></div>
         <div class="feature-copy"><h2>Vida cristã</h2><p>Leituras guiadas, devocionais, estudos e mensagens. Ferramentas para crescer na fé e compartilhar o Evangelho.</p></div>
       </article>
       <div class="line light-line"></div>
       <article class="feature-row">
-        <div class="feature-media"><img src="assets/section2/img3.svg" alt="Ilustração de comunidade cristã"></div>
+        <div class="feature-media"><img loading="lazy" src="assets/section2/img3.svg" alt="Ilustração de comunidade cristã"></div>
         <div class="feature-copy"><h2>Comunidade</h2><p>Anotações e conteúdos compartilhados por cristãos e instituições. Um espaço para aprender, compartilhar e orar uns pelos outros.</p></div>
       </article>
     </section>
@@ -85,7 +90,7 @@
               <path d="M42 150 C115 246 177 246 250 150 C326 215.28 394 215.28 470 150" pathLength="100"/>
             </g>
           </svg>
-          <button type="button" class="source-node source-hub" aria-label="Jetroh" aria-expanded="false"><img src="assets/section6/logo_jetroh.svg" alt=""><span role="tooltip">Jetroh</span></button>
+          <button type="button" class="source-node source-hub" aria-label="Jetroh" aria-expanded="false"><img loading="lazy" src="assets/section6/logo_jetroh.svg" alt=""><span role="tooltip">Jetroh</span></button>
         </div>
         <div class="source-copy">
           <h2>Tudo começa<br>na Bíblia.</h2>
@@ -99,7 +104,7 @@
     <section class="light-shell editorial-section" id="biblioteca">
       <div class="line divider-hidden light-line"></div>
       <article class="editorial-row">
-        <div class="editorial-media"><img src="assets/section4/img1.svg" alt="Biblioteca"></div>
+        <div class="editorial-media"><img loading="lazy" src="assets/section4/img1.svg" alt="Biblioteca"></div>
         <div class="section-copy"><h2>Biblioteca</h2><p>Livros, comentários e materiais cristãos reunidos para ajudar você a se aprofundar no que está estudando.</p>
           <div class="traditions" tabindex="0" role="group" aria-label="Denominações disponíveis no Jetroh">
             <ul><li>Protestante Histórica</li><li>Pentecostal</li><li>Católica</li><li>Adventista</li><li>Sem denominação</li></ul>
@@ -109,7 +114,7 @@
       </article>
       <div class="line light-line"></div>
       <article class="editorial-row reverse">
-        <div class="editorial-media"><img src="assets/section4/img2.svg" alt="Fariseus"></div>
+        <div class="editorial-media"><img loading="lazy" src="assets/section4/img2.svg" alt="Fariseus"></div>
         <div class="section-copy"><h2>Não basta<br>conhecer</h2><p>Os fariseus conheciam as Escrituras, mas não reconheceram Cristo. Valorizamos o conhecimento bíblico, sem perder de vista aquele para quem as Escrituras apontam.</p>
           <div class="traditions" tabindex="0" role="group" aria-label="Versículo bíblico">
             <ul><li>João 5:39</li><li>“Examinais as Escrituras, porque vós cuidais ter nelas a vida eterna, e são elas que de mim testificam.”</li></ul>
@@ -119,7 +124,7 @@
       </article>
       <div class="line light-line"></div>
       <article class="editorial-row">
-        <div class="editorial-media"><img src="assets/section4/img3.svg" alt="Cristo carregando a cruz"></div>
+        <div class="editorial-media"><img loading="lazy" src="assets/section4/img3.svg" alt="Cristo carregando a cruz"></div>
         <div class="section-copy"><h2>Objetivo do<br>Jetroh</h2><p>Tornar o estudo da Bíblia mais profundo e acessível, usando a tecnologia para glorificar a Cristo e ajudar mais pessoas a conhecer Aquele que nos amou primeiro e nos deu a vida eterna.</p>
           <div class="traditions" tabindex="0" role="group" aria-label="Versículo bíblico">
             <ul><li>João 17:3</li><li>“E a vida eterna é esta: que te conheçam, a ti só, por único Deus verdadeiro, e a Jesus Cristo, a quem enviaste.”</li></ul>
@@ -148,7 +153,7 @@
     <section class="light-shell download-section" id="download">
       <div class="line divider-hidden light-line"></div>
       <div class="download-wrap">
-        <div class="download-visual"><img src="assets/section5/img1.svg" alt="Jetroh no celular"></div>
+        <div class="download-visual"><img loading="lazy" src="assets/section5/img1.svg" alt="Jetroh no celular"></div>
         <div class="section-copy download-copy"><h2>Acessar o <br>Jetroh</h2><p>Tenha a Bíblia, ferramentas de estudo e conteúdos para se aprofundar na Palavra, tudo em um só lugar.</p><a href="download.html" class="download-cta">Acessar</a></div>
       </div>
       <div class="download-video-wrap">
@@ -161,21 +166,21 @@
   </main>
 
   <footer class="dark-shell footer">
-    <img class="footer-transition" src="assets/section6/element1.svg" alt="">
-    <div class="footer-art"><img src="assets/section6/jetroh.svg" alt=""></div>
+    <img loading="lazy" class="footer-transition" src="assets/section6/element1.svg" alt="">
+    <div class="footer-art"><img loading="lazy" src="assets/section6/jetroh.svg" alt=""></div>
     <div class="footer-brand"><span>JETROH</span></div>
     <p>Sua Bíblia tem muito mais para te mostrar. Um espaço para ler, estudar e compreender as Escrituras com mais profundidade.</p>
     <div class="store-buttons">
-      <img src="assets/section6/botao_play.svg" alt="Google Play">
-      <img src="assets/section6/botao_apple.svg" alt="App Store">
+      <img loading="lazy" src="assets/section6/botao_play.svg" alt="Google Play">
+      <img loading="lazy" src="assets/section6/botao_apple.svg" alt="App Store">
     </div>
     <div class="footer-links"><a href="termos.html">Termos de Uso</a><a href="help.html">Central de Ajuda</a></div>
     <div class="footer-social" aria-label="Redes sociais">
-      <a href="https://www.instagram.com/jetroh.bible/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/section6/insta.svg" alt=""></a>
-      <a href="https://discord.gg/aUsStU58s" aria-label="Discord"><img src="assets/section6/discord.svg" alt=""></a>
-      <a href="mailto:jetroh.bible@gmail.com" aria-label="E-mail"><img src="assets/section6/email.svg" alt=""></a>
+      <a href="https://www.instagram.com/jetroh.bible/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img loading="lazy" src="assets/section6/insta.svg" alt=""></a>
+      <a href="https://discord.gg/aUsStU58s" aria-label="Discord"><img loading="lazy" src="assets/section6/discord.svg" alt=""></a>
+      <a href="mailto:jetroh.bible@gmail.com" aria-label="E-mail"><img loading="lazy" src="assets/section6/email.svg" alt=""></a>
     </div>
-    <div class="footer-bottom-mark"><button class="to-top" aria-label="Voltar ao topo"><img src="assets/section6/logo_jetroh.svg" alt=""></button></div>
+    <div class="footer-bottom-mark"><button class="to-top" aria-label="Voltar ao topo"><img loading="lazy" src="assets/section6/logo_jetroh.svg" alt=""></button></div>
   </footer>
 
   <script src="script.js?v=hero-scroll-3"></script>
