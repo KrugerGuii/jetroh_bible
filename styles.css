@@ -2296,7 +2296,7 @@ body.waitlist-v2 .wl-signup .wl-feedback-card { margin-top:0 }
   #inicio.hero{padding-top:142px;height:1120px}
   #recursos{scroll-margin-top:60px}
   #recursos .feature-row,.ai-row,.editorial-row,.download-wrap{
-    width:min(1200px,90vw);grid-template-columns:repeat(2,minmax(0,1fr));gap:min(180px,14vw)
+    width:var(--section-width);grid-template-columns:repeat(2,minmax(0,1fr));gap:min(144px,10vw)
   }
   #recursos .feature-row{min-height:clamp(490px,51vw,710px)}
   #recursos .feature-media,.editorial-media img,.download-visual img{max-width:510px}
@@ -2304,7 +2304,7 @@ body.waitlist-v2 .wl-signup .wl-feedback-card { margin-top:0 }
   .level-card>img{max-width:330px}
   .faq-section>h2{font-size:clamp(42px,3.9vw,56px);line-height:1.03}
   .feature-copy p,.section-copy p{max-width:490px}
-  body:has(> .topbar) main .line{width:min(1200px,90vw)}
+  body:has(> .topbar) main .line{width:var(--section-width)}
   .faq-list{width:min(980px,88vw)}
   .faq-question{font-size:17px;padding:25px 30px}
   .faq-answer p{font-size:16px}
@@ -2318,7 +2318,7 @@ body.waitlist-v2 .wl-signup .wl-feedback-card { margin-top:0 }
 
 /* Mesmo eixo para a demonstração e o rodapé da página inicial. */
 body:has(> .topbar){
-  --section-width:min(1200px,90vw);
+  --section-width:min(1320px,92vw);
 }
 body:has(> .topbar) :is(.topbar,.faq-list,.download-wrap,.download-video-wrap,.footer-links,.footer-social,.footer-bottom-mark){
   width:var(--section-width);
@@ -2484,7 +2484,8 @@ main > :is(#ia,#biblioteca,#faq,#download) > .divider-hidden{display:none}
 #recursos .feature-row:last-of-type,#biblioteca .editorial-row:last-of-type{
   padding-block-end:0;
 }
-#ia .ai-banner{margin-block:0 var(--section-space)}
+#ia .ai-banner{margin-block:0}
+#ia .ai-banner + .line{width:var(--section-width);margin-block:calc(var(--section-space) / 2)}
 #ia .source-flow{min-height:0;padding-block:0}
 #faq > h2{margin-block-start:0}
 #download .download-wrap{min-height:0;padding-block:0 var(--row-space)}
@@ -2519,7 +2520,7 @@ main > :is(#ia,#biblioteca,#faq,#download) > .divider-hidden{display:none}
 
 /* Moldura comum para as seis ilustrações. */
 #recursos .feature-media,#biblioteca .editorial-media{
-  width:100%;max-width:510px;margin:0 auto;aspect-ratio:1;
+  width:100%;max-width:588px;margin:0 auto;aspect-ratio:1;
   border-radius:8.5%;overflow:hidden;outline:2px solid var(--ink);outline-offset:-2px;
 }
 #recursos .feature-media img,#biblioteca .editorial-media img{
@@ -2729,4 +2730,26 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   body.waitlist-v2 .wl-add-row button{height:44px}
   body.waitlist-v2 .wl-add-row input{height:44px}
   body:has(> .topbar) .footer-links a{padding-inline:5px}
+}
+
+/* Escala de leitura para notebooks e monitores. */
+@media (min-width: 1024px) {
+  :root {
+    --title-size: clamp(50px, 4vw, 58px);
+    --description-size: clamp(19px, 1.45vw, 21px);
+    --control-size: clamp(17px, 1.25vw, 18px);
+  }
+  body:has(> .topbar) { --title-gap: 24px }
+  body:has(> .topbar) .topbar { height: clamp(74px, 5.8vw, 84px) }
+  body:has(> .topbar) .brand-mini img { width: 44px }
+  body:has(> .topbar) .desktop-access { padding: 15px 29px }
+  #inicio.hero { padding-top: 158px }
+  #inicio .hero-art { zoom: 1.1 }
+  .feature-copy p, .section-copy p, .source-copy p, .traditions { max-width: 550px }
+  .download-visual img { max-width: 588px }
+  #download .download-cta { padding: 18px 40px }
+  body.waitlist-v2 .wl-signup, body.help-v2 .help-form-section { width: 820px }
+  body.waitlist-v2 .wl-identity-card input, body.waitlist-v2 .wl-add-row :is(input,button),
+  body.help-v2 .help-contact-form :is(input,button), body.waitlist-v2 .wl-signup-cta button { height: 52px }
+  .footer .footer-brand { font-size: 27px }
 }
