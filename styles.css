@@ -2751,7 +2751,7 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   .footer .footer-brand { font-size: 27px }
 }
 
-body:has(> .topbar) .brand-mini { font-size: clamp(22px, 1.85vw, 26px) }
+body:has(> .topbar) .brand-mini { font-size: clamp(20px, 1.7vw, 24px) }
 
 /* A dobra das páginas encontra a raiz no centro do rodapé. */
 .book-edge {
@@ -2763,3 +2763,8 @@ body:has(> .topbar) .brand-mini { font-size: clamp(22px, 1.85vw, 26px) }
   pointer-events: none;
 }
 .help-v2 .book-edge { background-color: #fff }
+
+@media (max-width: 700px) {
+  .book-edge + .footer { overflow: visible }
+  .book-edge + .footer .footer-transition { top: -22px; clip-path: inset(14px 0 0) }
+}
