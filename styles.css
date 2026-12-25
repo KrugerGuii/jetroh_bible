@@ -2757,3 +2757,14 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
 }
 
 body:has(> .topbar) .brand-mini { font-size: clamp(22px, 1.85vw, 26px) }
+
+/* A dobra das páginas encontra a raiz no centro do rodapé. */
+.book-edge {
+  position: relative;
+  z-index: 1;
+  height: clamp(68px, 10vw, 180px);
+  margin-bottom: -1px;
+  background: var(--light) url("assets/section6/book-edge.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.help-v2 .book-edge { background-color: #fff }
