@@ -2670,12 +2670,7 @@ body.help-v2 .help-contact-form .help-email { margin:0 }
   #inicio .bible-center {
     transform-origin: center bottom;
     transform:translateX(-50%) scale(var(--scroll-zoom,1));
-    animation: bible-enter 900ms cubic-bezier(.22,1,.36,1);
   }
-}
-@keyframes bible-enter {
-  from { scale: .965; }
-  to { scale: 1; }
 }
 
 .waitlist-v2 .wl-identity-card .wl-name-row{
