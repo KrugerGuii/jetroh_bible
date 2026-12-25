@@ -2678,7 +2678,7 @@ body.help-v2 .help-contact-form .help-email { margin:0 }
 }
 
 .waitlist-v2 .wl-identity-card .wl-name-row{
-  grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0;
+  grid-template-columns:1fr;gap:12px;margin-bottom:0;
 }
 .waitlist-v2 .wl-name-row input{min-width:0;padding-inline:clamp(9px,3vw,16px)}
 .waitlist-v2 .wl-added-tags:not(:empty){
@@ -2729,5 +2729,4 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   body.waitlist-v2 .wl-add-row button{height:44px}
   body.waitlist-v2 .wl-add-row input{height:44px}
   body:has(> .topbar) .footer-links a{padding-inline:5px}
-  .waitlist-v2 .wl-identity-card .wl-name-row{grid-template-columns:1fr;gap:12px}
 }
