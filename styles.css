@@ -796,7 +796,7 @@
   }
 
   .brand-mini img{
-    width:24px;
+    width:40px;
   }
 
   .menu-button{
@@ -2292,7 +2292,7 @@ body.waitlist-v2 .wl-signup .wl-feedback-card { margin-top:0 }
   body:has(> .topbar) .desktop-nav{font-size:clamp(13px,1.08vw,15px);gap:clamp(18px,2.4vw,34px)}
   body:has(> .topbar) .desktop-access{padding:14px 25px}
   body:has(> .topbar) .brand-mini{font-size:18px}
-  body:has(> .topbar) .brand-mini img{width:39px}
+  body:has(> .topbar) .brand-mini img{width:50px}
   #inicio.hero{padding-top:142px;height:1120px}
   #recursos{scroll-margin-top:60px}
   #recursos .feature-row,.ai-row,.editorial-row,.download-wrap{
@@ -2698,7 +2698,7 @@ body.help-v2 .help-contact-form .help-email { margin:0 }
 body:has(> .topbar) .faq-section > h2{font-size:var(--title-size)}
 
 /* Texto de leitura e subtítulos */
-body:has(> .topbar) :is(.brand-mini,.footer > p,.faq-answer p,
+body:has(> .topbar) :is(.footer > p,.faq-answer p,
   .faq-question,.faq-question span,.wl-card-block h3,.terms-content h2,
   .selection-hint,.desktop-nav a:not(.desktop-access)){
   font-size:var(--description-size);
@@ -2742,7 +2742,7 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   }
   body:has(> .topbar) { --title-gap: 24px }
   body:has(> .topbar) .topbar { height: clamp(74px, 5.8vw, 84px) }
-  body:has(> .topbar) .brand-mini img { width: 44px }
+  body:has(> .topbar) .brand-mini img { width: 58px }
   body:has(> .topbar) .desktop-access { padding: 15px 29px }
   #inicio.hero { padding-top: 158px }
   #inicio .hero-art { zoom: 1.1 }
@@ -2754,3 +2754,5 @@ body.waitlist-v2 .wl-card-block small{font-weight:400}
   body.help-v2 .help-contact-form :is(input,button), body.waitlist-v2 .wl-signup-cta button { height: 52px }
   .footer .footer-brand { font-size: 27px }
 }
+
+body:has(> .topbar) .brand-mini { font-size: clamp(22px, 1.85vw, 26px) }
