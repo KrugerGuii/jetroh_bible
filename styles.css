@@ -2727,6 +2727,7 @@ body.waitlist-v2 .wl-signup-cta button{width:auto;min-width:168px;height:auto;pa
 body.waitlist-v2 .wl-identity-card input,body.waitlist-v2 .wl-add-row :is(input,button){height:46px}
 body.waitlist-v2 .wl-card-block small{font-weight:400}
 @media(max-width:700px){
+  body.waitlist-v2 .wl-signup-cta button{width:100%;min-width:0}
   body.waitlist-v2 .wl-add-row button{height:44px}
   body.waitlist-v2 .wl-add-row input{height:44px}
   body:has(> .topbar) .footer-links a{padding-inline:5px}
