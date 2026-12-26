@@ -2440,8 +2440,8 @@ body:not(.menu-open) .topbar.is-retracted{translate:0 calc(-100% - 40px)}
   .source-copy p{margin-top:32px}
 }
 
-#recursos .feature-media > img[src="assets/section2/img1.svg"],
-#recursos .feature-media > img[src="assets/section2/img2.svg"]{transform:scaleX(-1)}
+#recursos .feature-media > img[src="assets/section2/img1-640.webp"],
+#recursos .feature-media > img[src="assets/section2/img2-640.webp"]{transform:scaleX(-1)}
 
 /* Banner de IA — fundo, texto e retrato independentes. */
 .ai-banner{
